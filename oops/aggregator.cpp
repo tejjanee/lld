@@ -18,7 +18,7 @@ class Song {
     Artist* artist;
     int duration; // in seconds
     public:
-    Song( const string &title, Artist* artist, int duration) : title(title), artist(artist), duration(duration) {}
+    Song( const string &title, Artist* artist, int duration) : title(title), artist(artist), duration(duration) {} //song and artist here are the Assocation 
     string getTitle() const {
         return title;
     }
@@ -36,7 +36,7 @@ class Song {
 
 class Playlist {
     string name;
-    vector<Song*> songs;
+    vector<Song*> songs; //playlist and songs are the agggregation here 
     public:
     Playlist(string name) : name(name) {}
     string getName() const {
@@ -64,7 +64,7 @@ class Playlist {
 };
 class User{
     string name;
-    vector<Playlist*>playlists;
+    vector<Playlist*>playlists; // aggregation
     public:
     User(string name) : name(name) {}
     Playlist* createPlaylist(string name) {
@@ -80,7 +80,7 @@ class User{
 };
 
 class Library {
-    vector<Song*> songs;
+    vector<Song*> songs; // aggregation
     public:
     void addSong(Song* song) {
         songs.push_back(song);
